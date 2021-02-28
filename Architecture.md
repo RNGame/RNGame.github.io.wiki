@@ -1,5 +1,5 @@
 # General Architecture
-The web app is built with Typescript. It uses three JavaScript libraries [p5.js](https://p5js.org/), [plotly.js](https://plotly.com/) and [jQuery](https://jquery.com/). p5.js is used for everything graphics related, plotly.js for creating diagrams on the fly and jQuery to modify DOM-Elements more easily.
+The web app is built with Typescript. It uses three JavaScript libraries [p5.js](https://p5js.org/), [plotly.js](https://plotly.com/) and [jQuery](https://jquery.com/). p5.js is used for everything graphics related, plotly.js for creating diagrams on the fly and jQuery for modifying DOM-Elements more easily.
 ## Building with webpack
 Because TypeScript has to be transpiled, a bundler is used. This has the benefit of having only a single .js file at the end of the build process that is automatically included by the .html files.
 
