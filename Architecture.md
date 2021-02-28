@@ -21,3 +21,8 @@ The webpack.config.js does the following:
    and copies them into the dist folder and includes the generated .js and .css file in the HTML.
 4. It also copies the res folder over to the dist folder, in order to have the resources(sounds and images) included in the build package output as well.
 
+This build script gets automatically called by GitHub actions when a new commit was pushed to the main branch, so it can automatically deploy the new changes.
+
+The GitHub action used for this uses the branch gh-pages to generate a subtree of the repository including only the build output, in order for it to be served by GitHub pages.
+
+# Application Architecture
