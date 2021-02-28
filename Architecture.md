@@ -1,0 +1,2 @@
+# General Architecture
+The web app is built with Typescript. It uses three JavaScript libraries [p5.js](https://p5js.org/), [plotly.js](https://plotly.com/) and [jQuery](https://jquery.com/). p5.js is used for everything graphics related, plotly.js for creating diagrams on the fly and jQuery to modify DOM-Elements more easily.
