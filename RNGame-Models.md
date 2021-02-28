@@ -19,3 +19,4 @@ To avoid memory overflows, a new marker checks if there are any surrounding mark
 
 # Impact
 This model get created when the meteor impacts the earth. It gets created by the MeteorList which also renders its contents every frame.
+There is an animation duration for the impact after which it is removed to avoid memory overflows.
