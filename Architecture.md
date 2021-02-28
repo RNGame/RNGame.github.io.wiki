@@ -91,7 +91,7 @@ Also there are Inputs for every variable that can be modified and is relevant to
 
 These inputs can be a slider or a static value. Either way they have to implement the GeneratorInput interface.
 
-In the example above every parameter is filled with a slider. They also have to contain the class of the div it should get rendered in, as well as the minimum and maximum selectable by the slider, the step, a default value and its name.
+In the example above every parameter is filled with a slider. They also have to be constructed with the class of the div it should get rendered in, as well as the minimum and maximum selectable by the slider, the step, a default value and its name.
 
-
+The RandomNumberGenerator class also renders a select, to switch between the different distributions. There is also an optional parameter for a callback, that gets called when the the distributions are being switched.
 
