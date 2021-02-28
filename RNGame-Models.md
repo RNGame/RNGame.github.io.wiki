@@ -10,7 +10,7 @@ It also calculates the entry point of the meteor into the game. This has to be a
 This works by creating an imaginary circle around the visible screen and calculating the polar coordinates with the provided random angle and the radius of the circle. After that the intersection of this trajectory with one of the outside edges of the screen is calculated to find the actual entry coordinates of the meteor.
 
 # Player
-The player simply takes an image and its size. This renders every frame.
+The player simply takes an image and its size. The orientation of the player is calculated with the previous and current position of the player to get the feeling that the player image is moving in the direction of the mouse movement.
 
 # Marker
 The marker is a representation of the direction meteors came from. It acts like a heat map.
