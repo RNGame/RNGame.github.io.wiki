@@ -10,15 +10,16 @@ The webpack.config.js does the following:
 1. Takes all Typescript files and builds them into a single main.bundle.js file.
 2. Takes the .scss file in the style folder and processes it to regular css.
 3. Takes the .html files specified like so:
-`    new HtmlWebpackPlugin({
-            template: "index.html",
-          }),
-          new HtmlWebpackPlugin({
-            filename: "rngeddon.html",
-            template: "rngeddon.html",
-            chunks: ["main"],
-          }),
-`
+```
+new HtmlWebpackPlugin({
+    template: "index.html",
+}),
+new HtmlWebpackPlugin({
+    filename: "rngeddon.html",
+    template: "rngeddon.html",
+    chunks: ["main"],
+}),
+```
    and copies them into the dist folder and includes the generated .js and .css file in the HTML.
 4. It also copies the res folder over to the dist folder, in order to have the resources(sounds and images) included in the build package output as well.
 
@@ -35,9 +36,42 @@ There is the index.html file which represents the main menu and there is the gam
 This app was built with modularity in mind. That is why everything game related is contained in its own html file. While the index.html serves as a main menu, which allows to navigate to the games themselves.
 
 In the source folder is also a main.ts the code in this file is the starting point for every html file. If the game .html file was detected in there the game will be started. For RNGeddon this works like so:
-`
-    if ($('#game-rngeddon').length) {
-      const rngeddon = new RNGeddonController()
-      new p5(rngeddon.game())
-    }
-`
+```
+if ($('#game-rngeddon').length) {
+  const rngeddon = new RNGeddonController()
+  new p5(rngeddon.game())
+}
+```
+
+This code snippet simply looks for a tag only present in the rngeddon.html file and if it finds it its starts the RNGeddon game controller.
+
+## RNGeddon Gamecontroller
+The rngeddon.ts file keeps the RNGeddonController class. This controls everything game related and uses models and classes from the other folders in the src/ts folder. It implements the GameControllerInterface which basically requires the Controller class to have a method named game, that starts a p5.js instance.
+
+The RNGeddon controller itself has the p5.js sketch which is a function that gets called when the game function was called.
+
+The most important function here is the p.draw() function. This function gets called by p5.js every frame. This function should be kept clean for clarity. That is why in RNGeddon most of the models(Earth, Player, Meteor) have their own draw function that gets called by the main draw function every frame. This means that the models themselves can hold their own state. The Controller then only manages these models by the information they share over their public member variables.
+
+## RandomNumberGenerator
+The unique feature of this app is that the user can change parameters of the random numbers generation that are being used for game related decisions (meteor angle, meteor speed).
+
+The Random number generators as well as the ui elements for it are contained in the RandomNumberGenerator class.
+
+```
+private meteorSpeedProbability: RandomNumberGenerator = new RandomNumberGenerator(
+    "meteorSpeedContainer",
+    "Meteor Speed",
+    "Speed value(lower is faster)",
+    "Count",
+    {
+      mean: new SliderInput(10, 10000, 1000, "Mean", "meteorSpeedContainer", 1),
+      sd: new SliderInput(10, 10000, 100, "Standard deviation", "meteorSpeedContainer", 1),
+      min: new SliderInput(10, 10000, 1000, "Minimum speed", "meteorSpeedContainer", 1),
+      max: new SliderInput(10, 10000, 2000, "Maximum speed", "meteorSpeedContainer", 1),
+      lambda: new SliderInput(-2, 2, 1, "Lambda", "meteorSpeedContainer", 0.1),
+    },
+    "normal",
+    false
+  );
+```
+
